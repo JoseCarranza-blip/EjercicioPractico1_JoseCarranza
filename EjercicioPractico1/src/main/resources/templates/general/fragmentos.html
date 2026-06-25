@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Gimnasio Fitness</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/estilos.css}" rel="stylesheet">
+</head>
+
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/inicio}">
+                Gimnasio Fitness
+            </a>
+
+            <div class="navbar-nav">
+                <a class="nav-link" th:href="@{/inicio}">Inicio</a>
+                <a class="nav-link" th:href="@{/categoria/listado}">Categorías</a>
+                <a class="nav-link" th:href="@{/servicio/listado}">Servicios</a>
+                <a class="nav-link" th:href="@{/reserva/listado}">Reservas</a>
+                <a class="nav-link" th:href="@{/contacto}">Contacto</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<footer th:fragment="footer">
+    <div class="text-center p-3 mt-5 footer-fitness">
+        Gimnasio Fitness
+    </div>
+</footer>
+
+</html>

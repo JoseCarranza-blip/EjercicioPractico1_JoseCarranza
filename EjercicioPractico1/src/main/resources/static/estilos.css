@@ -1,0 +1,37 @@
+body {
+    background-color: #121212;
+    color: white;
+}
+
+.card {
+    background-color: #1e1e1e;
+    color: white;
+    border: 1px solid #7CFC00;
+}
+
+.card-header {
+    background-color: #7CFC00;
+    color: black;
+    font-weight: bold;
+}
+
+.btn-verde {
+    background-color: #7CFC00;
+    color: black;
+    border: none;
+    font-weight: bold;
+}
+
+.btn-verde:hover {
+    background-color: #66d100;
+    color: black;
+}
+
+.navbar {
+    border-bottom: 3px solid #7CFC00;
+}
+
+.footer-fitness {
+    border-top: 2px solid #7CFC00;
+    color: white;
+}

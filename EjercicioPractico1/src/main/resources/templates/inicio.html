@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<div class="container mt-5">
+
+    <div class="card mb-4">
+
+        <div class="card-header text-center">
+            <h2>Gimnasio Fitness</h2>
+        </div>
+
+        <div class="card-body text-center">
+
+            <h4>¡Nueva Clase Destacada!</h4>
+
+            <h2 class="text-success">
+                CrossFit
+            </h2>
+
+            <p>
+                Mejora tu resistencia, fuerza y condición física
+                con nuestra nueva clase de CrossFit.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header text-center">
+            <h4>Video de Entrenamiento</h4>
+        </div>
+
+        <div class="card-body text-center">
+
+            <iframe width="700"
+                    height="400"
+                    src="https://www.youtube.com/embed/ml6cT4AZdqI"
+                    title="Entrenamiento"
+                    allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

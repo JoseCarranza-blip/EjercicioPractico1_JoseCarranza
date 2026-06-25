@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h4>Editar Categoría</h4>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/categoria/guardar}" th:object="${categoria}" method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label>Nombre</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-verde">
+                    Guardar cambios
+                </button>
+
+                <a th:href="@{/categoria/listado}" class="btn btn-secondary">
+                    Regresar
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- Agregar Reserva -->
+<section th:fragment="agregar" class="container mt-4">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Agregar Reserva</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/reserva/guardar}"
+                  th:object="${reserva}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label>Nombre del Cliente</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombreCliente}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Fecha</label>
+                    <input type="date"
+                           class="form-control"
+                           th:field="*{fecha}"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Servicio</label>
+
+                    <select class="form-select"
+                            th:field="*{servicio.id}">
+
+                        <option th:each="s : ${servicios}"
+                                th:value="${s.id}"
+                                th:text="${s.nombre}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-verde">
+                    Guardar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Listado -->
+
+<section th:fragment="listado" class="container mt-4">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Reservas</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-dark table-striped">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Servicio</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="r : ${reservas}">
+
+                        <td>[[${r.id}]]</td>
+                        <td>[[${r.nombreCliente}]]</td>
+                        <td>[[${r.fecha}]]</td>
+                        <td>[[${r.servicio.nombre}]]</td>
+
+                        <td>
+
+                            <a th:href="@{/reserva/modificar/}+${r.id}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form th:action="@{/reserva/eliminar}"
+                                  method="post"
+                                  style="display:inline;">
+
+                                <input type="hidden"
+                                       name="id"
+                                       th:value="${r.id}">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</html>

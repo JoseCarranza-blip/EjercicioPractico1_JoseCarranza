@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<div class="container mt-4">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h4>Editar Reserva</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/reserva/guardar}"
+                  th:object="${reserva}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label>Nombre del Cliente</label>
+                    <input type="text"
+                           th:field="*{nombreCliente}"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Fecha</label>
+                    <input type="date"
+                           th:field="*{fecha}"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Servicio</label>
+
+                    <select class="form-select"
+                            th:field="*{servicio.id}">
+
+                        <option th:each="s : ${servicios}"
+                                th:value="${s.id}"
+                                th:text="${s.nombre}">
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-verde">
+                    Guardar cambios
+                </button>
+
+                <a th:href="@{/reserva/listado}"
+                   class="btn btn-secondary">
+                    Regresar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
